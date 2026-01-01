@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JirPlays</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JirPlays — chaotic-cozy creator hub and the Obsidian Accords sci-fi archive.">
+<meta name="theme-color" content="#0b0b12">
+
+<style>
+:root{
+  --bg:#0b0b12;
+  --bg2:#101024;
+  --text:#f2f2f5;
+  --muted:#b6b6c9;
+  --line:rgba(255,255,255,.15);
+
+  --gold:#d6b36a;
+  --mint:#7ef5d1;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  background:
+    radial-gradient(800px 600px at 20% -10%, rgba(214,179,106,.10), transparent 60%),
+    radial-gradient(900px 700px at 80% 10%, rgba(126,245,209,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  color:var(--text);
+  display:grid;
+  place-items:center;
+}
+
+main{
+  max-width:960px;
+  width:100%;
+  padding:48px 24px;
+}
+
+header{
+  text-align:center;
+  margin-bottom:48px;
+}
+header h1{
+  margin:0 0 8px;
+  font-size:42px;
+  letter-spacing:.5px;
+}
+header p{
+  margin:0;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.choices{
+  display:grid;
+  gap:24px;
+}
+@media(min-width:800px){
+  .choices{grid-template-columns:1fr 1fr}
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  background:rgba(255,255,255,.05);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.symbol{
+  font-size:42px;
+  line-height:1;
+  opacity:.95;
+}
+
+.symbol.creator{
+  filter:drop-shadow(0 0 12px rgba(214,179,106,.45));
+}
+
+.symbol.accords img{
+  width:64px;
+  height:64px;
+  filter:
+    drop-shadow(0 0 8px rgba(126,245,209,.45))
+    drop-shadow(0 0 16px rgba(126,245,209,.25));
+}
+
+.card h2{
+  margin:0;
+  font-size:26px;
+}
+.card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:auto;
+}
+.tag{
+  font-size:13px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
+}
+
+.btn{
+  margin-top:16px;
+  padding:12px 16px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  font-weight:600;
+  text-align:center;
+  text-decoration:none;
+  color:var(--text);
+}
+
+.btn.creator{
+  background:linear-gradient(90deg, rgba(214,179,106,.25), rgba(214,179,106,.05));
+  border-color:rgba(214,179,106,.4);
+}
+
+.btn.accords{
+  background:linear-gradient(90deg, rgba(126,245,209,.25), rgba(126,245,209,.05));
+  border-color:rgba(126,245,209,.4);
+}
+
+footer{
+  margin-top:48px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <h1>JirPlays</h1>
+  <p>Choose your path</p>
+</header>
+
+<section class="choices">
+
+  <!-- CREATOR HUB -->
+  <div class="card">
+    <div class="symbol creator">🐼🐼</div>
+    <h2>Creator Hub</h2>
+    <p>
+      Streams, uploads, schedules, and community.
+      Cozy chaos powered by pandas and red pandas.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Twitch</span>
+      <span class="tag">YouTube</span>
+      <span class="tag">TikTok</span>
+      <span class="tag">Cozy</span>
+    </div>
+
+    <!-- update link when ready -->
+    <a class="btn creator" href="/creator.html">
+      Enter Creator Hub
+    </a>
+  </div>
+
+  <!-- OBSIDIAN ACCORDS -->
+  <div class="card">
+    <div class="symbol accords">
+      <img src="obsidian-sigil.svg" alt="Obsidian Accords sigil">
+    </div>
+
+    <h2>Obsidian Accords</h2>
+    <p>
+      A Star Trek–inspired, fan-created archive of
+      starships, stations, and long-form narrative arcs.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Worldbuilding</span>
+      <span class="tag">Archive</span>
+      <span class="tag">Sci-Fi</span>
+      <span class="tag">Fan Project</span>
+    </div>
+
+    <!-- update link when ready -->
+    <a class="btn accords" href="/obsidian-accords/">
+      Access the Accords
+    </a>
+  </div>
+
+</section>
+
+<footer>
+  <p>
+    Fan-created projects · Not affiliated with Paramount or CBS<br>
+    © 2026–<span id="year"></span> JirPlays
+  </p>
+</footer>
+
+</main>
+
+<script>
+  const y = new Date().getFullYear();
+  document.getElementById("year").textContent = y;
+</script>
+
+</body>
+</html>
